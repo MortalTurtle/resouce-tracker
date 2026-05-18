@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: Resource Tracker API
+  description: API for resource monitoring (CPU, memory)
+  version: 0.0.1
+
+servers:
+  - url: http://localhost:8081
+    description: Backend server
+  - url: https://localhost:80
+    description: Frontend server
+
+components:
+  schemas:
+    AllMetrics:
+      type: object
+      required:
+        - cpu
+        - memory
+      properties:
+        cpu:
+          $ref: '#/components/schemas/CpuMetrics'
+        memory:
+          $ref: '#/components/schemas/MemoryMetrics'
+      example:
+        cpu:
+          usage_percent: 15.35
+          cores_stats:
+            - id: 0
+              usage_percent: 14.37
+              frequency_mhz: 2899
+            - id: 1
+              usage_percent: 15.19
+              frequency_mhz: 2900
+            - id: 2
+              usage_percent: 14.66
+              frequency_mhz: 2899
+            - id: 3
+              usage_percent: 16.87
+              frequency_mhz: 2899
+          temperature_celsius: 51.0
+          total_cores: 4
+          model_name: "Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz"
+        memory:
+          total_kb: 7862744
+          available_kb: 4366072
+          usage_percent: 44.47
+
+    CpuMetrics:
+      type: object
+      required:
+        - usage_percent
+        - cores_stats
+        - temperature_celsius
+        - total_cores
+        - model_name
+      properties:
+        usage_percent:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          example: 15.35
+        cores_stats:
+          type: array
+          items:
+            $ref: '#/components/schemas/CoreStats'
+        temperature_celsius:
+          type: number
+          format: double
+          example: 51.0
+        total_cores:
+          type: integer
+          minimum: 1
+          example: 4
+        model_name:
+          type: string
+          example: "Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz"
+
+    CoreStats:
+      type: object
+      required:
+        - id
+        - usage_percent
+        - frequency_mhz
+      properties:
+        id:
+          type: integer
+          minimum: 0
+          example: 0
+        usage_percent:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          example: 14.37
+        frequency_mhz:
+          type: number
+          format: double
+          minimum: 0
+          example: 2899.0
+
+    MemoryMetrics:
+      type: object
+      required:
+        - total_kb
+        - available_kb
+        - usage_percent
+      properties:
+        total_kb:
+          type: integer
+          format: int64
+          minimum: 0
+          example: 7862744
+        available_kb:
+          type: integer
+          format: int64
+          minimum: 0
+          example: 4366072
+        usage_percent:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          example: 44.47
+
+paths:
+  /:
+    get:
+      summary: Main page
+      description: Serves the Resource Tracker frontend
+      responses:
+        '200':
+          description: HTML page
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /api/v1/ping:
+    get:
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "pong"
+
+  /api/v1/metrics:
+    get:
+      summary: Get all metrics
+      description: All available metrics in single json
+      tags:
+        - Metrics
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllMetrics'

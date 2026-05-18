@@ -1,0 +1,58 @@
+:root {
+    --bg: #0d1117;
+    --card: #1c2128;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --cpu: #58a6ff;
+    --mem: #3fb950;
+    --warn: #f0883e;
+    --crit: #f85149;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+.status {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.dot.on { background: var(--mem); }
+.dot.off { background: var(--crit); }
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+.card h2 { font-size: 1rem; margin-bottom: 12px; font-weight: 500; }
+.card h2 span { font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-left: 8px; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+.val { font-weight: 600; font-size: 1.1rem; }
+.bar { height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; margin: 4px 0 8px; }
+.fill { height: 100%; border-radius: 4px; transition: width 0.5s; width: 0%; }
+.fill.cpu { background: var(--cpu); }
+.fill.mem { background: var(--mem); }
+.fill.warn { background: var(--warn); }
+.fill.crit { background: var(--crit); }
+.cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+.core { background: #21262d; border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 0.85rem; }
+.core .val { font-size: 1.2rem; }
+.core .bar { height: 4px; margin-top: 4px; }
+.mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; text-align: center; }
+.mem-grid .val { font-size: 0.95rem; }
+@media (max-width: 500px) {
+    .mem-grid { grid-template-columns: 1fr; }
+    .cores { grid-template-columns: 1fr 1fr; }
+}

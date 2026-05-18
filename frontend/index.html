@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="status">
+        <span><span id="dot" class="dot off"></span> <span id="conn-text">Disconnected</span></span>
+        <span id="updated">--</span>
+    </div>
+
+    <div class="card">
+        <h2>🖥 CPU <span id="cpu-model"></span></h2>
+        <div class="row"><span class="label">Usage</span><span id="cpu-pct" class="val">--</span></div>
+        <div class="bar"><div id="cpu-bar" class="fill cpu"></div></div>
+        <div class="row"><span class="label">Temperature</span><span id="cpu-temp" class="val">--</span></div>
+        <div id="cores" class="cores"></div>
+    </div>
+
+    <div class="card">
+        <h2>🧠 Memory</h2>
+        <div class="row"><span class="label">Usage</span><span id="mem-pct" class="val">--</span></div>
+        <div class="bar"><div id="mem-bar" class="fill mem"></div></div>
+        <div class="mem-grid">
+            <div><div class="label">Total</div><div id="mem-total" class="val">--</div></div>
+            <div><div class="label">Available</div><div id="mem-avail" class="val">--</div></div>
+            <div><div class="label">Used</div><div id="mem-used" class="val">--</div></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
