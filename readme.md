@@ -1,26 +1,6 @@
 # Resource Tracker
 System resources tracker (CPU, memory) with web-interface.
 
-## Structure
-resource_tracker/
-├── backend/
-│ ├── src/
-│ │ ├── .clangd
-│ │ └── Makefile
-│ ├── main.cpp
-│ └── app.hpp
-├── frontend/
-│ ├── Dockerfile
-│ ├── Makefile
-│ ├── app.ts
-│ ├── index.html
-│ ├── nginx.conf
-│ ├── styles.css
-│ └── tsconfig.json
-├── Makefile
-├── openapi.yaml
-└── readme.md
-
 ## Requirments
 - Backend: g++ (C++20)
 - Frontend: Node.js, npm, TypeScript
